@@ -1,0 +1,90 @@
+% =============================================================================
+% CAPÍTULO DE EJEMPLO: ECUACIONES, CITAS Y OTROS RECURSOS
+% =============================================================================
+\chapter{Otros elementos de redacción académica}
+\label{cap:otros-elementos}
+
+Este capítulo reúne recursos frecuentes que complementan el uso de secciones, figuras y tablas.
+
+\section{Ecuaciones}
+\label{sec:ecuaciones}
+
+Para una expresión corta dentro del párrafo, use delimitadores matemáticos, por ejemplo, \(a^2+b^2=c^2\). Para una expresión numerada y centrada, use el entorno \texttt{equation}:
+
+\begin{equation}
+	\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i
+	\label{eq:media}
+\end{equation}
+
+La Ecuación~\ref{eq:media} representa la media aritmética de \(n\) observaciones. Al igual que en figuras y tablas, la etiqueta evita escribir el número manualmente. Defina en el texto el significado de cada símbolo y sus unidades cuando corresponda.
+
+\section{Citas y bibliografía}
+\label{sec:citas}
+
+Las fuentes se almacenan en el archivo bibliográfico del proyecto. Cada entrada posee una clave única; para citarla en el texto, use \verb|\cite{creswell_2018}|. El resultado es una cita administrada automáticamente, como esta: \cite{creswell_2018}. La referencia completa aparecerá en la bibliografía final.
+
+Puede incluir varias claves en un mismo comando, separadas por comas. Verifique que toda obra citada aparezca en la bibliografía y que toda entrada bibliográfica utilizada respalde una afirmación del documento.
+
+\section{Notas al pie}
+
+Las notas al pie sirven para aclaraciones breves que interrumpirían el argumento principal. Se crean inmediatamente después del texto pertinente con \verb|\footnote{Contenido de la nota.}|\footnote{Esta es una nota al pie de ejemplo.}. No las utilice como sustituto de las referencias bibliográficas.
+
+\section{Fragmentos de código}
+
+El entorno \texttt{lstlisting} conserva la disposición del código y permite incluir una descripción. Sustituya este ejemplo por un fragmento breve y relevante para la investigación.
+
+\begin{lstlisting}[caption={Ejemplo mínimo de código.},label={lst:ejemplo}]
+def promedio(valores):
+    return sum(valores) / len(valores)
+\end{lstlisting}
+
+El Listado~\ref{lst:ejemplo} puede citarse mediante su etiqueta. Para archivos extensos, es preferible remitir a un repositorio o a un anexo en lugar de incorporar decenas de páginas de código.
+
+\section{Algoritmos}
+\label{sec:algoritmos}
+
+El entorno \texttt{algorithm} permite presentar procedimientos paso a paso con numeración de líneas. Defina las entradas y salidas, use una descripción breve en \verb|\caption| y agregue una etiqueta después del título.
+
+\begin{algorithm}[H]
+	\caption{Cálculo del promedio de un conjunto de valores.}
+	\label{alg:promedio}
+	\SetKwInOut{Entrada}{Entrada}
+	\SetKwInOut{Salida}{Salida}
+	\Entrada{Una colección de valores \(X=\{x_1,x_2,\ldots,x_n\}\)}
+	\Salida{El promedio \(\bar{x}\)}
+	\BlankLine
+	\(suma \leftarrow 0\)\;
+	\ForEach{valor \(x_i\) en \(X\)}{
+		\(suma \leftarrow suma+x_i\)\;
+	}
+	\(\bar{x}\leftarrow suma/n\)\;
+	\Return \(\bar{x}\)\;
+\end{algorithm}
+
+El Algoritmo~\ref{alg:promedio} expresa el mismo cálculo presentado en la Ecuación~\ref{eq:media}. Los comandos \verb|\For|, \verb|\ForEach|, \verb|\If| y \verb|\While| permiten representar las estructuras de control más comunes.
+
+\section{Diagramas con TikZ}
+\label{sec:tikz}
+
+TikZ permite construir diagramas vectoriales directamente en \LaTeX{}. El siguiente ejemplo utiliza cuatro nodos con nombre y flechas que indican el orden de un proceso.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		fase/.style={draw, rounded corners, minimum width=2.6cm, minimum height=1.2cm, align=center, fill=verde_1},
+		flujo/.style={-latex, thick}
+	]
+		\node[fase] (fase1) at (0,0) {Fase 1\\Planificación};
+		\node[fase] (fase2) at (3.5,0) {Fase 2\\Adquisición};
+		\node[fase] (fase3) at (7,0) {Fase 3\\Procesamiento};
+		\node[fase] (fase4) at (10.5,0) {Fase 4\\Resultados};
+
+		\draw[flujo] (fase1) -- (fase2);
+		\draw[flujo] (fase2) -- (fase3);
+		\draw[flujo] (fase3) -- (fase4);
+	\end{tikzpicture}
+	\caption{Proceso de cuatro fases elaborado con TikZ.}
+	\label{fig:diagrama-tikz}
+\end{figure}
+
+En la Figura~\ref{fig:diagrama-tikz}, cada instrucción \verb|\node| crea un recuadro. El nombre escrito entre paréntesis, como \texttt{(fase1)}, permite conectar los nodos mediante \verb|\draw[flujo]|. Puede cambiar el texto, las coordenadas, el color de relleno y las dimensiones sin utilizar un archivo de imagen externo.

@@ -1,0 +1,59 @@
+% =============================================================================
+% CAPÍTULO DE EJEMPLO: FIGURAS
+% Coloque los archivos gráficos dentro de imgs/ o de una subcarpeta. Use rutas
+% relativas al directorio principal del proyecto y evite espacios en el nombre.
+% =============================================================================
+\chapter{Figuras y referencias cruzadas}
+\label{cap:figuras}
+
+Las figuras deben mencionarse en el texto, tener un título informativo y aportar información relevante. La Figura~\ref{fig:imagen-ejemplo} muestra el recurso gráfico incluido como marcador de posición en esta plantilla.
+
+\section{Insertar una imagen}
+\label{sec:insertar-imagen}
+
+El entorno \texttt{figure} agrupa la imagen, su título y su etiqueta. El modificador \texttt{[H]} solicita que la figura aparezca en el punto donde fue declarada. En documentos extensos también puede emplearse \texttt{[htbp]} para permitir que \LaTeX{} elija entre aquí, la parte superior, la parte inferior o una página de flotantes.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.40\textwidth]{imgs/logos/labvia-logo2.pdf}
+	\caption{Logotipo del Laboratorio de Visión e Inteligencia Artificial; imagen de ejemplo incluida en la plantilla.}
+	\label{fig:imagen-ejemplo}
+\end{figure}
+
+La instrucción \verb|\includegraphics| inserta el archivo indicado. En este ejemplo, la opción \verb|width=0.40\textwidth| establece un ancho equivalente al 40\% del área de texto y la ruta utilizada es \texttt{imgs/logos/labvia-logo2.pdf}. Cambie el valor para ajustar el tamaño y reemplace la ruta por la de su archivo. Se recomienda conservar la proporción original y utilizar imágenes con resolución suficiente.
+
+Es posible agregar imágenes en formatos habituales, como JPG, JPEG y PNG, así como archivos PDF, como el utilizado en la Figura~\ref{fig:imagen-ejemplo}.
+
+Las imágenes también pueden documentar equipos, procedimientos o distintas perspectivas de una misma escena. La Figura~\ref{fig:calibracion-multivista} reúne varias vistas de un tablero de calibración, mientras que la Figura~\ref{fig:camara-lateral} presenta un ejemplo del equipo utilizado para adquirir imágenes.
+
+En la Figura~\ref{fig:calibracion-multivista}, la opción \verb|width=0.95\textwidth| establece un ancho equivalente al 95\% del área de texto. En la Figura~\ref{fig:camara-lateral}, \verb|width=0.50\textwidth| establece un ancho equivalente al 50\% del área de texto y \verb|angle=90| gira la imagen 90 grados en sentido antihorario.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\textwidth]{imgs/calib_multiview.png}
+	\caption{Vistas simultáneas de un tablero utilizado en un proceso de calibración multicámara.}
+	\label{fig:calibracion-multivista}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.50\textwidth,angle=90]{imgs/camera1_lateral_view.JPEG}
+	\caption{Cámara para la adquisición de imágenes mostrada con un giro de 90 grados.}
+	\label{fig:camara-lateral}
+\end{figure}
+
+\section{Título, etiqueta y referencia}
+
+Dentro de una figura, coloque siempre \verb|\caption{...}| antes de \verb|\label{fig:...}|. De esta manera, la etiqueta captura el número correcto. Después, escriba \verb|Figura~\ref{fig:imagen-ejemplo}| para obtener la referencia: Figura~\ref{fig:imagen-ejemplo}.
+
+No escriba números fijos como ``Figura 2.1'', porque dejan de ser válidos si cambia el orden del contenido. La lista de figuras se genera automáticamente a partir de los títulos definidos con \verb|\caption|.
+
+\section{Buenas prácticas para figuras}
+
+\begin{itemize}
+	\item Mencione cada figura antes o inmediatamente después de insertarla.
+	\item Explique en el texto qué debe observar el lector; no dependa solo del título.
+	\item Mantenga un criterio uniforme para tamaños, colores, símbolos y tipografía.
+	\item Indique la fuente o autoría en el título cuando lo exijan las normas académicas.
+	\item Use etiquetas únicas, por ejemplo, \texttt{fig:arquitectura-sistema}.
+\end{itemize}

@@ -1,0 +1,65 @@
+% =======================
+% main.tex
+% Archivo principal.
+% Aporte del LabVIA para FISC -- 2026
+
+% Fecha: 
+% =======================
+%\documentclass[12pt,oneside]{book} % Sin páginas en blanco intermedias
+\documentclass[12pt,twoside,spanish]{book} % Versión para impresión
+
+\input{styles.tex}
+
+\makeindex
+
+\begin{document}
+\pagestyle{fancy}
+
+\setlength{\marginparwidth}{0pt}
+
+%========================
+%  PRELIMINARES
+%========================
+\frontmatter
+\input{chapters/01_portada.tex}
+\input{chapters/02_dedicatoria.tex}
+\input{chapters/03_agradecimientos.tex}
+
+\cleardoublepage
+\tableofcontents
+
+\cleardoublepage
+\listoffigures
+
+\cleardoublepage
+\listoftables
+
+\input{chapters/04_resumen_abstract.tex}
+\input{chapters/05_introduccion.tex}
+
+%========================
+%  CUERPO PRINCIPAL
+%========================
+\mainmatter
+
+\input{chapters/capitulo1_intro}
+\input{chapters/capitulo2_marco_teorico}
+\input{chapters/capitulo3_metodologia}
+\input{chapters/capitulo4_desarrollo}
+\input{chapters/capitulo5_resultados}
+
+%========================
+%  REFERENCIAS / ANEXOS
+%========================
+\backmatter
+
+%\footnotesize
+\printindex
+% Ruta de bibliografía definida en styles.tex
+\printbibliography[heading=bibintoc, title={REFERENCIAS}]
+
+\cleardoublepage
+%\appendix
+\input{chapters/anexos.tex}
+
+\end{document}

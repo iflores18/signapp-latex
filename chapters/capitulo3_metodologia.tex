@@ -1,0 +1,59 @@
+% =============================================================================
+% CAPÍTULO DE EJEMPLO: TABLAS
+% En tabular/tabularx, cada & separa una columna y \\ termina una fila.
+% booktabs proporciona \toprule, \midrule y \bottomrule.
+% =============================================================================
+\chapter{Tablas y organización de datos}
+\label{cap:tablas}
+
+Las tablas permiten comparar valores y presentar información estructurada. La Tabla~\ref{tab:columnas-basicas} contiene cuatro columnas con alineaciones diferentes.
+
+\section{Tabla básica y definición de columnas}
+\label{sec:tabla-basica}
+
+En \verb|\begin{tabular}{lcrp{4.2cm}}|, cada letra define una columna: \texttt{l} alinea a la izquierda, \texttt{c} centra, \texttt{r} alinea a la derecha y \verb|p{4.2cm}| crea una columna de ancho fijo cuyo texto puede ocupar varias líneas. En el cuerpo de la tabla, el carácter \verb|&| separa columnas y \verb|\\| finaliza una fila.
+
+\begin{table}[H]
+	\centering
+	\caption{Ejemplo de tabla con cuatro tipos de columna.}
+	\label{tab:columnas-basicas}
+	\small
+	\begin{tabular}{lcrp{4.2cm}}
+		\toprule
+		\textbf{Elemento} & \textbf{Cantidad} & \textbf{Porcentaje} & \textbf{Observación} \\
+		\midrule
+		Categoría A & 12 & 40\% & Texto alineado dentro de una columna de ancho fijo. \\
+		Categoría B & 18 & 60\% & La celda crece verticalmente cuando el contenido es extenso. \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+El título de una tabla se coloca antes del entorno \texttt{tabular}; la etiqueta debe ir justo después de \verb|\caption|. La referencia se escribe como \verb|Tabla~\ref{tab:columnas-basicas}| y produce Tabla~\ref{tab:columnas-basicas}.
+
+\section{Tabla ajustada al ancho disponible}
+
+El entorno \texttt{tabularx} permite usar una columna \texttt{X}, cuyo ancho se calcula automáticamente. Es conveniente cuando una columna contiene descripciones largas.
+
+\begin{table}[H]
+	\centering
+	\caption{Ejemplo de tabla ajustada al ancho del texto.}
+	\label{tab:tabularx}
+	\begin{tabularx}{\textwidth}{l c X}
+		\toprule
+		\textbf{Código} & \textbf{Estado} & \textbf{Descripción} \\
+		\midrule
+		E01 & Completo & La columna \texttt{X} utiliza el espacio restante y ajusta el contenido automáticamente. \\
+		E02 & Pendiente & Agregue más filas repitiendo la misma cantidad de separadores de columna. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\section{Recomendaciones para tablas}
+
+\begin{itemize}
+	\item Mantenga en todas las filas la cantidad de columnas declarada.
+	\item Use \verb|\multicolumn{n}{alineación}{texto}| si una celda debe abarcar varias columnas.
+	\item Use \texttt{longtable} para una tabla que necesite continuar en varias páginas.
+	\item Evite líneas verticales innecesarias; las reglas de \texttt{booktabs} mejoran la legibilidad.
+	\item Incluya unidades en los encabezados y explique abreviaturas en una nota o en el texto.
+\end{itemize}

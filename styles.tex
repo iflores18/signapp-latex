@@ -1,0 +1,319 @@
+% =======================
+% styles.tex
+% Archivo de configuración de estilos para tesis
+% =======================
+
+% Permite que LaTeX ajuste los espacios entre palabras para evitar desbordes de línea
+\sloppy
+
+% =======================
+% PAQUETES BÁSICOS
+% =======================
+
+% --- Colores y resaltado de texto ---
+\usepackage[table,xcdraw]{xcolor}  % Soporte para colores en texto y tablas
+\usepackage{soul}                   % Permite resaltar texto con \hl{}
+
+% --- Codificación y tipografía ---
+\usepackage[T1]{fontenc}            % Codificación de fuentes para caracteres especiales
+\usepackage[utf8]{inputenc}         % Permite escribir acentos directamente (á, é, í, ó, ú)
+\usepackage{lmodern}                % Fuente Latin Modern (mejora calidad tipográfica)
+\usepackage{helvet}                 % Fuente Helvetica
+\renewcommand{\familydefault}{\sfdefault}  % Usa fuente sans-serif por defecto
+
+\usepackage{makecell}
+
+% --- Idioma español ---
+\usepackage{babel}                  % Soporte para idioma (configurado en main.tex como 'spanish')
+
+% =======================
+% NOMBRES DE ÍNDICES EN ESPAÑOL
+% =======================
+\usepackage{tocloft}
+
+\addto\captionsspanish{
+  \renewcommand{\contentsname}{\MakeUppercase{Índice General}}
+  \renewcommand{\listfigurename}{\MakeUppercase{Índice de Ilustraciones}}
+  \renewcommand{\listtablename}{\MakeUppercase{Índice de Tablas}}
+}
+
+% csquotes (requerido por biblatex cuando usas babel)
+\usepackage{csquotes}
+
+% =======================
+% CONFIGURACIÓN DE BIBLIOGRAFÍA (IEEE, BIBLATEX)
+% =======================
+\usepackage[style=ieee, backend=biber, url=true, doi=true]{biblatex}
+\addbibresource{references/references.bib}
+
+% =======================
+% FORMATO DE PÁGINA
+% =======================
+
+% --- Márgenes y tamaño de página ---
+\usepackage[
+  %bindingoffset=0.4cm,             % Margen extra para encuadernación (comentado)
+  left=3.81cm, right=2.54cm,        % Márgenes izquierdo y derecho
+  top=2.54cm,  bottom=2.54cm,       % Márgenes superior e inferior
+  paperwidth=8.5in, paperheight=11in % Tamaño carta
+]{geometry}
+
+% --- Espaciado entre líneas ---
+\usepackage[onehalfspacing]{setspace}  % Interlineado de 1.5
+
+% =======================
+% ÍNDICES Y NUMERACIÓN
+% =======================
+
+% --- Configuración del índice general ---
+\usepackage{tocbibind}              % Incluye bibliografía en el índice
+\setcounter{tocdepth}{5}            % Profundidad del índice (hasta 5 niveles)
+\setcounter{secnumdepth}{5}         % Numera secciones hasta 5 niveles
+
+% =======================
+% FIGURAS Y TABLAS
+% =======================
+
+% --- Manejo de gráficos e imágenes ---
+\usepackage{graphicx}               % Insertar imágenes
+\usepackage{tikz}                   % Crear diagramas vectoriales directamente en LaTeX
+\usepackage{float}                  % Opción [H] para posicionar figuras exactamente donde se declaran
+\usepackage{flafter}                % Evita que las figuras aparezcan antes de ser referenciadas
+\usepackage{afterpage}              % Permite ejecutar comandos después de la página actual
+\usepackage{morefloats}             % Aumenta el número de floats permitidos
+\usepackage{wrapfig}                % Figuras con texto envolvente
+
+% --- Tablas avanzadas ---
+\usepackage{tabularx}               % Tablas con ancho ajustable
+\usepackage{array}                  % Mejoras para tablas estándar
+\usepackage{booktabs}               % Líneas profesionales en tablas (\toprule, \midrule, \bottomrule)
+\usepackage{longtable}              % Tablas que ocupan múltiples páginas
+\usepackage{threeparttable}         % Tablas con notas al pie
+\usepackage{multicol}               % Texto en múltiples columnas
+\usepackage{multirow}               % Celdas que ocupan múltiples filas
+\usepackage{lscape}                 % Páginas en orientación horizontal
+
+% --- Páginas en blanco ---
+\usepackage{emptypage}              % Páginas en blanco sin encabezado ni pie de página
+
+% =======================
+% MATEMÁTICAS
+% =======================
+
+\usepackage{amsmath, amssymb, amsfonts}  % Símbolos y entornos matemáticos
+\usepackage{stmaryrd}                     % Símbolos matemáticos adicionales
+
+% =======================
+% METADATOS DEL PDF
+% =======================
+
+% --- Definición de metadatos ---
+\newcommand{\autor}{Nombre Apellido}
+\newcommand{\thesistitle}{Título de la tesis}
+\newcommand{\thesisubject}{TRABAJO DE GRADUACIÓN PARA OPTAR POR EL TÍTULO DE LICENCIADO EN INGENIERÍA DE SISTEMAS Y COMPUTACIÓN}
+
+% --- Configuración de hipervínculos y metadatos del PDF ---
+\usepackage[pdftex]{hyperref}
+\hypersetup{
+  colorlinks=false,                 % Los enlaces no tienen color (aparecen con recuadros)
+  linkcolor=blue,                   % Color de enlaces internos
+  urlcolor=blue,                    % Color de URLs (cambiar a black si es necesario)
+  filecolor=black,                  % Color de enlaces a archivos
+  pdftitle={\thesistitle},          % Título del PDF
+  pdfauthor={\autor},               % Autor del PDF
+  pdfsubject={\thesisubject},       % Asunto del PDF
+  pdfproducer={pdfLaTeX},           % Productor del PDF
+  pdffitwindow=true,                % Ajusta ventana al abrir PDF
+}
+
+% =======================
+% ENCABEZADOS Y PIES DE PÁGINA
+% =======================
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}                   % Activa el estilo personalizado
+\fancyhf{}                          % Limpia todos los encabezados y pies
+\fancyfoot[C]{\thepage}             % Número de página centrado en el pie
+\renewcommand{\headrulewidth}{0pt}  % Sin línea horizontal en el encabezado
+\setlength{\headheight}{14.32365pt} % Ajusta altura del encabezado (evita warnings)
+
+% --- Estilo 'plain' (usado en páginas de capítulos, índices, etc.) ---
+\fancypagestyle{plain}{
+  \fancyhf{}                        % Limpia encabezado y pie
+  \fancyfoot[C]{\thepage}           % Muestra número de página centrado
+  \renewcommand{\headrulewidth}{0pt}% Sin línea en el encabezado
+}
+
+% =======================
+% FORMATO DE CAPÍTULOS Y SECCIONES
+% =======================
+
+\usepackage{titlesec}
+% --- Capítulos NUMERADOS ---
+% Página individual con título centrado.
+\titleformat{\chapter}[block]
+  {\thispagestyle{empty}\vspace*{\fill}\bfseries\huge\centering}
+  {\textit{\MakeUppercase{\chaptername}\ \Roman{chapter} ---}}
+  {0.4em}
+  {\MakeUppercase}
+  [\vspace*{\fill}\clearpage]
+
+\titlespacing*{\chapter}
+  {0pt}
+  {0pt}
+  {0pt}
+
+
+% --- Capítulos SIN NÚMERO ---
+\titleformat{name=\chapter,numberless}[block]
+  {\thispagestyle{fancy}\bfseries\Large}
+  {}
+  {0pt}
+  {\MakeUppercase}
+
+\titlespacing*{name=\chapter,numberless}
+  {0pt}
+  {0pt}
+  {0.6cm}
+
+% =======================
+% ALGORITMOS
+% =======================
+
+\usepackage[lined,commentsnumbered,linesnumbered,algochapter,longend,ruled]{algorithm2e}
+\SetAlFnt{\small}                   % Tamaño de fuente en algoritmos
+\SetAlCapFnt{\small}                % Tamaño de fuente en captions
+\SetAlCapNameFnt{\small}            % Tamaño de fuente en nombre del algoritmo
+
+% =======================
+% SUBFIGURAS Y CAPTIONS
+% =======================
+
+\usepackage[caption=false]{subfig}  % Permite subfiguras (a, b, c)
+\usepackage{caption}                % Personalización de captions
+\captionsetup[table]{name=Tabla}    % Cambia "Cuadro" a "Tabla" en captions de tablas
+\captionsetup{font=small, labelfont=bf}  % Captions pequeños con etiqueta en negrita
+
+% =======================
+% LISTAS Y PÁRRAFOS
+% =======================
+
+\usepackage{enumitem}               % Personalización de listas (itemize, enumerate)
+\usepackage{lettrine}               % Letra capital al inicio de párrafos
+\usepackage{rotating}               % Rotar figuras y tablas
+\usepackage[nohyperlinks]{acronym}                % Gestión de acrónimos
+\usepackage{comment}                % Comentar bloques grandes de texto
+%\usepackage{indentfirst}           % Sangría en primer párrafo (comentado)
+
+% --- Formato de párrafos ---
+\setlength{\parindent}{0pt}         % Sin sangría al inicio de párrafos
+\setlength{\parskip}{6pt}           % Espacio de 6pt entre párrafos
+
+% =======================
+% URLS E ÍNDICE ALFABÉTICO
+% =======================
+
+\usepackage{url}                    % Manejo de URLs
+\usepackage{xspace}                 % Espaciado inteligente después de comandos
+\usepackage{makeidx}                % Creación de índice alfabético
+
+% =======================
+% CÓDIGO FUENTE (LISTINGS)
+% =======================
+
+\usepackage{listings}
+
+% --- Colores para código ---
+\definecolor{codegreen}{rgb}{0,0.6,0}      % Verde para comentarios
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}   % Gris para números de línea
+\definecolor{codepurple}{rgb}{0.58,0,0.82} % Púrpura para strings
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}  % Color de fondo
+
+% --- Estilo para código general ---
+\lstdefinestyle{mystyle}{
+  backgroundcolor=\color{backcolour},
+  commentstyle=\color{codegreen},
+  keywordstyle=\color{magenta},
+  numberstyle=\tiny\color{codegray},
+  stringstyle=\color{codepurple},
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,                  % Rompe líneas largas
+  captionpos=b,                     % Caption abajo
+  keepspaces=true,
+  numbers=left,                     % Números de línea a la izquierda
+  numbersep=5pt,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=2
+}
+\lstset{style=mystyle}              % Aplica el estilo por defecto
+
+% --- Estilo específico para JSON ---
+\lstdefinelanguage{json}{
+  basicstyle=\ttfamily\footnotesize,
+  numbers=left,
+  numberstyle=\tiny\color{codegray},
+  stepnumber=1,
+  numbersep=8pt,
+  showstringspaces=false,
+  breaklines=true,
+  frame=lines,
+  backgroundcolor=\color{backcolour},
+  literate=
+    {"}{{{\color{codepurple}{"}}}}{1}
+    {'}{{{\color{codepurple}{'}}}}{1}
+    {:}{{{\color{codepurple}{:}}}}{1}
+    {,}{{{\color{codepurple}{,}}}}{1}
+    {\{}{{{\color{magenta}{\{}}}}{1}
+    {\}}{{{\color{magenta}{\}}}}}{1}
+    {[}{{{\color{magenta}{[}}}}{1}
+    {]}{{{\color{magenta}{]}}}}{1}
+    {á}{{\'a}}1 {à}{{\`a}}1 {ã}{{\~a}}1
+    {é}{{\'e}}1 {ê}{{\^e}}1
+    {í}{{\'i}}1
+    {ó}{{\'o}}1 {õ}{{\~o}}1
+    {ú}{{\'u}}1 {ü}{{\"u}}1
+    {ç}{{\c{c}}}1,
+}
+
+% =======================
+% COLORES PERSONALIZADOS
+% =======================
+
+\definecolor{gray}{rgb}{0.9,0.9,0.9}
+\definecolor{verde_1}{rgb}{0.26,0.63,0.18}
+\definecolor{color1}{rgb}{.902,.902,.980}
+
+% =======================
+% COMANDOS PERSONALIZADOS
+% =======================
+
+% --- Resaltado y texto en latín ---
+\newcommand{\hilight}[1]{\colorbox{yellow}{#1}}  % Resalta texto en amarillo
+\newcommand{\latinphrase}[1]{\textit{#1}}        % Frases en latín en itálica
+
+% --- Abreviaturas latinas ---
+\newcommand{\etal}{\latinphrase{et~al.}\xspace}  % et al.
+\newcommand{\ie}{\latinphrase{i.e.}\xspace}      % i.e.
+\newcommand{\eg}{\latinphrase{e.g.}\xspace}      % e.g.
+
+% --- Operadores matemáticos ---
+\newcommand{\argmin}{\operatornamewithlimits{arg\,min}}  % argmin
+\newcommand{\argmax}{\operatornamewithlimits{arg\,max}}  % argmax
+\newcommand{\BigO}[1]{\ensuremath{\operatorname{O}\left(#1\right)}}  % Notación Big O
+
+% --- Letra capital ---
+\newcommand{\letracap}[1]{\lettrine[lines=2]{#1}}  % Letra capital de 2 líneas
+
+% =======================
+% APÉNDICES
+% =======================
+
+\usepackage[toc,page]{appendix}     % Incluye apéndices en el índice con numeración de página
+
+% =======================
+% CONVERSIÓN DE FORMATOS
+% =======================
+
+\usepackage{epstopdf}               % Convierte archivos EPS a PDF automáticamente
+\usepackage[percent]{overpic}       % Superpone texto sobre imágenes con coordenadas porcentuales

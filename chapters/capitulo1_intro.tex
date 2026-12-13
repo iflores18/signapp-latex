@@ -1,0 +1,77 @@
+% =============================================================================
+% CAPÍTULO DE EJEMPLO: ESTRUCTURA, ETIQUETAS Y LISTAS
+% Use etiquetas únicas y descriptivas. Se recomienda emplear prefijos como
+% cap:, sec:, subsec:, fig:, tab: y eq: para reconocer el tipo de elemento.
+% =============================================================================
+\chapter{Aspectos generales y estructura del documento}
+\label{cap:estructura}
+
+Este capítulo funciona como guía para organizar el contenido de la tesis. Cada archivo incluido desde \texttt{main.tex} puede contener un capítulo completo. El comando de capítulo genera su numeración y su entrada en el índice de forma automática.
+
+\section{Estructura orientativa según el Anexo 2}
+\label{sec:estructura-anexo-dos}
+
+\begin{quote}
+	\textbf{Importante:} antes de definir el índice del trabajo, revise el Anexo~2, ``Modelos de plan de contenido por modalidad de trabajo de graduación'', del Reglamento de Trabajo de Graduación de la FISC. El documento oficial está disponible en:
+
+	\url{https://fisc.utp.ac.pa/sites/fisc.utp.ac.pa/files/documentos/2019/pdf/reglamento_trabajo_graduacion_2018_junta_facultad_12-11-2018.pdf}
+\end{quote}
+
+El anexo proporciona planes de contenido distintos para trabajos teóricos, teórico-prácticos y de práctica profesional. Como adaptación orientativa del modelo teórico-práctico, puede emplearse la siguiente organización de cinco capítulos:
+
+\begin{enumerate}
+	\item \textbf{Capítulo I --- Antecedentes del proyecto:} antecedentes, problemática, justificación y objetivos.
+	\item \textbf{Capítulo II --- Metodología o concepción del trabajo:} metodología utilizada y análisis del proyecto que se desarrollará.
+	\item \textbf{Capítulo III --- Diseño del proyecto:} arquitectura, modelos, componentes y demás aspectos del diseño de la solución.
+	\item \textbf{Capítulo IV --- Desarrollo del proyecto:} implementación, codificación, instalación y etapas de construcción.
+	\item \textbf{Capítulo V --- Pruebas y resultados:} pruebas, validación, presentación y análisis de los resultados obtenidos.
+\end{enumerate}
+
+Esta estructura se complementa con las páginas preliminares, las conclusiones, los trabajos futuros, las recomendaciones dirigidas a la Universidad, las referencias bibliográficas y los anexos, cuando sean necesarios.
+
+Se trata de una plantilla base: agregue, elimine o reorganice las secciones y subsecciones que requieran el tema, la modalidad, el alcance del proyecto y las indicaciones del asesor.
+
+\section{Secciones}
+\label{sec:secciones}
+
+Use \verb|\section{Título}| para dividir un capítulo en temas principales. La numeración no debe escribirse manualmente: \LaTeX{} la calcula y la actualiza cuando se agregan o eliminan apartados.
+
+Para crear una referencia cruzada, coloque \verb|\label{sec:secciones}| después del título y cite la etiqueta con \verb|\ref{sec:secciones}|. Por ejemplo, este texto apunta a la Sección~\ref{sec:secciones}, ubicada en la página~\pageref{sec:secciones}. El símbolo \verb|~| mantiene juntas la palabra y la numeración.
+
+\subsection{Subsecciones}
+\label{subsec:subsecciones}
+
+Use \verb|\subsection{Título}| cuando un tema necesite una división adicional. También puede utilizar \verb|\subsubsection{Título}|, pero conviene evitar una jerarquía innecesariamente profunda.
+
+\subsubsection*{Nivel de detalle}
+
+Cada apartado debe contener texto suficiente para justificar su existencia. Si solo necesita destacar una idea dentro de un párrafo, considere usar \verb|\textbf{negrita}| o \verb|\textit{cursiva}| en lugar de crear otra subdivisión.
+
+\section{Listas con viñetas}
+\label{sec:listas}
+
+El entorno \texttt{itemize} crea una lista sin orden jerárquico. Cada elemento comienza con \verb|\item|:
+
+\begin{itemize}
+	\item Primer elemento de la lista.
+	\item Segundo elemento con una explicación más extensa.
+	\item Tercer elemento con una lista anidada:
+	      \begin{itemize}
+		      \item Primer subelemento.
+		      \item Segundo subelemento.
+	      \end{itemize}
+\end{itemize}
+
+\section{Listas numeradas}
+
+Utiliza \texttt{enumerate} cuando el orden sí sea importante:
+
+\begin{enumerate}
+	\item Definir el problema de investigación.
+	\item Seleccionar la metodología.
+	\item Analizar y documentar los resultados.
+\end{enumerate}
+
+\section{Texto y caracteres especiales}
+
+Los párrafos se separan dejando una línea en blanco en el archivo fuente. Algunos caracteres tienen una función especial y deben escaparse: escriba \verb|\%| para obtener \%, \verb|\&| para obtener \&, \verb|\_| para obtener \_ y \verb|\#| para obtener \#. Use comillas tipográficas como en ``texto entre comillas'' y un doble guion para intervalos o relaciones, por ejemplo, páginas 10--15.
